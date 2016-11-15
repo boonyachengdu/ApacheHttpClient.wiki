@@ -67,4 +67,4 @@ CloseableHttpClient httpclient = HttpClients.createDefault();
 
 ##基于Keystore的HTTPS访问
 
-请查看示例：KeystoreHTTPSClient.java
+请查看示例：[KeystoreHTTPSClient.java](https://github.com/boonyachengdu/ApacheHttpClient/blob/master/src/main/java/com/boonya/client/KeystoreHTTPSClient.java)
