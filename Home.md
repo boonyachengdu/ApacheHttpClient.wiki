@@ -60,85 +60,82 @@ HttpClient是Apache Jakarta Common下的子项目，用来提供高效的、最�
 
 # 核心代码
 ##普通的可关闭HttpClient示例代码
-`
-// 创建一个可以关闭的HttpClient
-CloseableHttpClient httpclient = HttpClients.createDefault(); 
-// 创建HttpPost请求对象 url为服务地址
-HttpPost httppost = new HttpPost(url);  
-// 在服务端响应后，关闭响应
- CloseableHttpResponse response = httpclient.execute(httppost);  
-            try {  
-                HttpEntity entity = response.getEntity();  
-                if (entity != null) {  
-                    System.out.println("Response content: " + EntityUtils.toString(entity, "UTF-8"));  
-                }  
-            } finally {  
-                response.close();  
-            }  
-//在整个方法结束时关闭HttpClient
-         try {  
-                httpclient.close();  
-            } catch (IOException e) {  
-                e.printStackTrace();  
-            }  
-`
+`// 创建一个可以关闭的HttpClient`
+`CloseableHttpClient httpclient = HttpClients.createDefault(); `
+`// 创建HttpPost请求对象 url为服务地址`
+`HttpPost httppost = new HttpPost(url);  `
+`// 在服务端响应后，关闭响应`
+ `CloseableHttpResponse response = httpclient.execute(httppost);  `
+            `try {  `
+                `HttpEntity entity = response.getEntity();  `
+                `if (entity != null) {  `
+                    `System.out.println("Response content: " + EntityUtils.toString(entity, "UTF-8"));  `
+                `}  `
+            `} finally {  `
+                `response.close();  `
+            `}  `
+`//在整个方法结束时关闭HttpClient`
+         `try {  `
+                `httpclient.close();  `
+            `} catch (IOException e) {  `
+                `e.printStackTrace();  `
+            `}  `
+
 ##基于Keystore的HTTPS访问
-`
-public void ssl(String url) {  
-        CloseableHttpClient httpclient = null;  
-        try {  
-            KeyStore trustStore = KeyStore.getInstance(KeyStore.getDefaultType());  
-            FileInputStream instream = new FileInputStream(new File("d:\\tomcat.keystore"));  
-            try {  
-                // 加载keyStore d:\\tomcat.keystore    
-                trustStore.load(instream, "123456".toCharArray());  
-            } catch (CertificateException e) {  
-                e.printStackTrace();  
-            } finally {  
-                try {  
-                    instream.close();  
-                } catch (Exception ignore) {  
-                }  
-            }  
-            // 受信任的CA和所有自签名的证书  
-            SSLContext sslcontext = SSLContexts.custom().loadTrustMaterial(trustStore, new TrustSelfSignedStrategy()).build();  
-            // 只允许使用TLSv1、TLS、SSL协议  
-            SSLConnectionSocketFactory sslsf = new SSLConnectionSocketFactory(sslcontext, new String[] { "TLSv1","TLS","SSL" }, null,  
-                    SSLConnectionSocketFactory.BROWSER_COMPATIBLE_HOSTNAME_VERIFIER);  
-            httpclient = HttpClients.custom().setSSLSocketFactory(sslsf).build();  
-            // 创建http请求(get方式)  
-            HttpGet httpget = new HttpGet(url);  
-            System.out.println("executing request" + httpget.getRequestLine());  
-            CloseableHttpResponse response = httpclient.execute(httpget);  
-            try {  
-                HttpEntity entity = response.getEntity();  
-                System.out.println(response.getStatusLine());  
-                if (entity != null) {  
-                    System.out.println("Response content length: " + entity.getContentLength());  
-                    System.out.println(EntityUtils.toString(entity));  
-                    EntityUtils.consume(entity);  
-                }  
-            } finally {  
-                response.close();  
-            }  
-        } catch (ParseException e) {  
-            e.printStackTrace();  
-        } catch (IOException e) {  
-            e.printStackTrace();  
-        } catch (KeyManagementException e) {  
-            e.printStackTrace();  
-        } catch (NoSuchAlgorithmException e) {  
-            e.printStackTrace();  
-        } catch (KeyStoreException e) {  
-            e.printStackTrace();  
-        } finally {  
-            if (httpclient != null) {  
-                try {  
-                    httpclient.close();  
-                } catch (IOException e) {  
-                    e.printStackTrace();  
-                }  
-            }  
-        }  
-    }  
-`
+`public void ssl(String url) {  `
+        `CloseableHttpClient httpclient = null;  `
+        `try {  `
+            `KeyStore trustStore = KeyStore.getInstance(KeyStore.getDefaultType());  `
+            `FileInputStream instream = new FileInputStream(new File("d:\\tomcat.keystore"));  `
+            `try {  `
+                `// 加载keyStore d:\\tomcat.keystore    `
+                `trustStore.load(instream, "123456".toCharArray());  `
+            `} catch (CertificateException e) {  `
+                `e.printStackTrace();  `
+            `} finally {  `
+                `try {  `
+                    `instream.close();  `
+                `} catch (Exception ignore) {  `
+                `}  `
+            `}  `
+            `// 受信任的CA和所有自签名的证书  `
+            `SSLContext sslcontext = SSLContexts.custom().loadTrustMaterial(trustStore, new TrustSelfSignedStrategy()).build();  `
+            `// 只允许使用TLSv1、TLS、SSL协议  `
+            `SSLConnectionSocketFactory sslsf = new SSLConnectionSocketFactory(sslcontext, new String[] { "TLSv1","TLS","SSL" }, null,  `
+                    `SSLConnectionSocketFactory.BROWSER_COMPATIBLE_HOSTNAME_VERIFIER);  `
+            `httpclient = HttpClients.custom().setSSLSocketFactory(sslsf).build();  `
+            `// 创建http请求(get方式)  `
+            `HttpGet httpget = new HttpGet(url);  `
+            `System.out.println("executing request" + httpget.getRequestLine());  `
+            `CloseableHttpResponse response = httpclient.execute(httpget);  `
+            `try {  `
+                `HttpEntity entity = response.getEntity();  `
+                `System.out.println(response.getStatusLine());  `
+                `if (entity != null) {  `
+                    `System.out.println("Response content length: " + entity.getContentLength());  `
+                    `System.out.println(EntityUtils.toString(entity));  `
+                    `EntityUtils.consume(entity);  `
+                `}  `
+            `} finally {  `
+                `response.close();  `
+            `}  `
+        `} catch (ParseException e) {  `
+            `e.printStackTrace();  `
+        `} catch (IOException e) {  `
+            `e.printStackTrace();  `
+        `} catch (KeyManagementException e) {  `
+            `e.printStackTrace();  `
+        `} catch (NoSuchAlgorithmException e) {  `
+            `e.printStackTrace();  `
+        `} catch (KeyStoreException e) {  `
+            `e.printStackTrace();  `
+        `} finally {  `
+            `if (httpclient != null) {  `
+                `try {  `
+                    `httpclient.close();  `
+                `} catch (IOException e) {  `
+                    `e.printStackTrace();  `
+                `}  `
+            `}  `
+        `}  `
+    `}  `
